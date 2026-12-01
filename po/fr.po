@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.phase1geo.outliner\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 22:03-0600\n"
+"POT-Creation-Date: 2026-11-30 21:41-0600\n"
 "PO-Revision-Date: 2020-04-10 21:50+0200\n"
 "Last-Translator: Nathan Bonnemains (@NathanBnm)\n"
 "Language-Team: none\n"
@@ -986,7 +986,7 @@ msgstr "Feuille de raccourcis"
 msgid "Documentation"
 msgstr ""
 
-#: src/MainWindow.vala:1042 src/ReleaseNotes.vala:36
+#: src/MainWindow.vala:1042 src/ReleaseNotes.vala:37
 msgid "Release Notes"
 msgstr ""
 
@@ -1245,7 +1245,7 @@ msgstr ""
 msgid "Shortcuts"
 msgstr "Raccourcis de Outliner"
 
-#: src/Preferences.vala:86 src/ReleaseNotes.vala:70
+#: src/Preferences.vala:86 src/ReleaseNotes.vala:69
 #, fuzzy
 msgid "Close"
 msgstr "Fermer l'onglet"
@@ -1387,7 +1387,7 @@ msgstr ""
 msgid "Use Outliner Default Shortcuts?"
 msgstr "Raccourcis de Outliner"
 
-#: src/ReleaseNotes.vala:231
+#: src/ReleaseNotes.vala:288
 #, c-format
 msgid "Release %s"
 msgstr ""
