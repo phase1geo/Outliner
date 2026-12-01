@@ -1,5 +1,5 @@
 project('io.github.phase1geo.outliner', ['vala', 'c'],
-    version : '2.0.1',
+    version : '2.0.2',
     license: 'GPL-3.0'
 )
 

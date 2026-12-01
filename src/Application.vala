@@ -24,7 +24,7 @@ using GLib;
 
 public class Outliner : Gtk.Application {
 
-  public const string static_version      = "2.0.1";
+  public const string static_version      = "2.0.2";
   public const bool   force_startup_notes = false;
 
   public  static GLib.Settings settings;
