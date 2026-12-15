@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.phase1geo.outliner\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 23:19-0600\n"
+"POT-Creation-Date: 2026-12-14 23:32-0600\n"
 "PO-Revision-Date: 2020-04-10 21:50+0200\n"
 "Last-Translator: Nathan Bonnemains (@NathanBnm)\n"
 "Language-Team: none\n"
@@ -1225,11 +1225,11 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: src/OutlineTable.vala:2705
+#: src/OutlineTable.vala:2719
 msgid "In Focus Mode.  Hit the Escape key to exit."
 msgstr ""
 
-#: src/OutlineTable.vala:2735
+#: src/OutlineTable.vala:2749
 msgid "Hit the Escape key to exit."
 msgstr ""
 
