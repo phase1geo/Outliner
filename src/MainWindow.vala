@@ -73,7 +73,8 @@ public class MainWindow : Gtk.ApplicationWindow {
   private SimpleActionGroup           _actions;
   private Shortcuts                   _shortcuts;
   private Gee.HashMap<KeyCommand, ShortcutTooltip> _shortcut_widgets;
-  private bool                        _tabs_loaded = false;
+  private bool                        _tabs_loaded   = false;
+  private bool                        _ignore_active = false;
 
   private bool on_elementary = Utils.on_elementary();
 
@@ -892,6 +893,7 @@ public class MainWindow : Gtk.ApplicationWindow {
       halign = Align.END
     };
     _condensed.notify["active"].connect(() => {
+      if( _ignore_active ) return;
       var table = get_current_table();
       table.condensed = _condensed.active;
     });
@@ -916,6 +918,7 @@ public class MainWindow : Gtk.ApplicationWindow {
       halign = Align.END
     };
     _show_tasks.notify["active"].connect(() => {
+      if( _ignore_active ) return;
       var table = get_current_table();
       table.show_tasks = _show_tasks.active;
     });
@@ -940,6 +943,7 @@ public class MainWindow : Gtk.ApplicationWindow {
       halign = Align.END
     };
     _show_depth.notify["active"].connect(() => {
+      if( _ignore_active ) return;
       var table = get_current_table();
       table.show_depth = _show_depth.active;
     });
@@ -964,6 +968,7 @@ public class MainWindow : Gtk.ApplicationWindow {
       halign = Align.END
     };
     _blank_rows.notify["active"].connect(() => {
+      if( _ignore_active ) return;
       var table = get_current_table();
       table.blank_rows = _blank_rows.active;
     });
@@ -988,6 +993,7 @@ public class MainWindow : Gtk.ApplicationWindow {
       halign = Align.END
     };
     _auto_sizing.notify["active"].connect(() => {
+      if( _ignore_active ) return;
 			var table = get_current_table();
 			table.auto_sizing = _auto_sizing.active;
     });
@@ -1012,6 +1018,7 @@ public class MainWindow : Gtk.ApplicationWindow {
       halign = Align.END
     };
     _markdown.notify["active"].connect(() => {
+      if( _ignore_active ) return;
       var table = get_current_table();
       table.markdown = _markdown.active;
     });
@@ -1424,13 +1431,15 @@ public class MainWindow : Gtk.ApplicationWindow {
     var table      = get_current_table( "properties_clicked" );
     var theme_name = table.get_theme().name;
     _theme_buttons.get( theme_name ).active = true;
-    _condensed.state     = table.condensed;
-    _show_tasks.state    = table.show_tasks;
-    _show_depth.state    = table.show_depth;
-    _blank_rows.state    = table.blank_rows;
-    _auto_sizing.state   = table.auto_sizing;
-    _markdown.state      = table.markdown;
+    _ignore_active       = true;
+    _condensed.active    = table.condensed;
+    _show_tasks.active   = table.show_tasks;
+    _show_depth.active   = table.show_depth;
+    _blank_rows.active   = table.blank_rows;
+    _auto_sizing.active  = table.auto_sizing;
+    _markdown.active     = table.markdown;
     _list_types.selected = table.list_type;
+    _ignore_active       = false;
     menu_set_enabled( KeyCommand.EDIT_TITLE, table.has_title() );
   }
 
