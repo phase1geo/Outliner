@@ -2995,6 +2995,9 @@ public class OutlineTable : DrawingArea {
   //-------------------------------------------------------------
   // Draws the document suitable for printing
   public void print_all( Context ctx, bool include_title, Theme theme, NodeDrawOptions draw_options ) {
+    if( draw_options.use_theme ) {
+      draw_background( ctx );
+    }
     if( include_title && (_title != null) ) {
       _title.draw( ctx, theme, theme.title_foreground, 1.0, draw_options.use_theme );
     }
