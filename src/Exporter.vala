@@ -185,6 +185,8 @@ public class Exporter : Box {
       initial_file = initial_file
     };
 
+    Utils.set_chooser_folder( dialog );
+
     dialog.save.begin( _win, null, (obj, res) => {
       try {
         var file  = dialog.save.end( res );
