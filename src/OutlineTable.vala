@@ -104,6 +104,7 @@ public class OutlineTable : DrawingArea {
   private bool            _alt_set     = false;
   private EventControllerKey _key_controller;
   private uint               _autoscroll_id = 0;
+  private uint               _format_bar_id = 0;
 
   public MainWindow     win         { get { return( _win ); } }
   public Document       document    { get { return( _doc ); } }
@@ -264,10 +265,9 @@ public class OutlineTable : DrawingArea {
     }
     set {
       if( _markdown != value ) {
-        _markdown   = value;
+        _markdown = value;
         if( _format_bar != null ) {
           hide_format_bar();
-          _format_bar = null;
           show_format_bar();
         }
         markdown_changed();
@@ -2410,7 +2410,9 @@ public class OutlineTable : DrawingArea {
       ol.add_overlay( _format_bar );
     }
 
-    Timeout.add( 100, () => {
+    cancel_format_bar_show();
+
+    _format_bar_id = Timeout.add( 100, () => {
 
       // Place the format bar
       place_format_bar();
@@ -2421,10 +2423,21 @@ public class OutlineTable : DrawingArea {
       // Keep the keyboard focus on the OutlineTable
       grab_focus();
 
+      _format_bar_id = 0;
+
       return( false );
 
     });
 
+  }
+
+  //-------------------------------------------------------------
+  // Cancels a format_bar_show call.
+  private void cancel_format_bar_show() {
+    if( _format_bar_id != 0 ) {
+      Source.remove( _format_bar_id );
+      _format_bar_id = 0;
+    }
   }
 
   //-------------------------------------------------------------
@@ -2434,6 +2447,7 @@ public class OutlineTable : DrawingArea {
       _format_bar.unparent();
       _format_bar.close();
       _format_bar = null;
+      cancel_format_bar_show();
     }
   }
 
