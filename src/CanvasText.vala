@@ -97,10 +97,6 @@ public class CanvasText : Object {
         if( !_edit ) {
           _nomarkup_text = new FormattedText.copy_clean( _table, _text );
           clear_selection( "edit" );
-        } else {
-          var last = text.text.char_count();
-          change_selection( last, last, "edit" );
-          set_cursor_only( last );
         }
         update_size( true );
       }
