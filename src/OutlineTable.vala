@@ -318,6 +318,14 @@ public class OutlineTable : DrawingArea {
 		get {
 			return( _auto_size_depth );
 		}
+    set {
+      if( _auto_size_depth != value ) {
+        _auto_size_depth = value;
+        auto_size_changed();
+        queue_draw();
+        changed();
+      }
+    }
 	}
   public Tagger tagger {
     get {
@@ -408,9 +416,10 @@ public class OutlineTable : DrawingArea {
 
     // Handle any changes made to the settings that we don't want to poll on
     Outliner.settings.changed.connect(() => {
-      tasks_on_right = Outliner.settings.get_boolean( "checkboxes-on-right" );
-      _min_depth     = Outliner.settings.get_boolean( "minimum-depth-line-display" );
-      parse_urls     = Outliner.settings.get_boolean( "auto-parse-embedded-urls" );
+      tasks_on_right  = Outliner.settings.get_boolean( "checkboxes-on-right" );
+      auto_size_depth = Outliner.settings.get_int( "auto-sizing-depth" );
+      _min_depth      = Outliner.settings.get_boolean( "minimum-depth-line-display" );
+      parse_urls      = Outliner.settings.get_boolean( "auto-parse-embedded-urls" );
       if( root_node.children.length > 0 ) {
         root_node.children.index( 0 ).y = get_top_row_y();
         root_node.children.index( 0 ).adjust_nodes( root_node.children.index( 0 ).last_y, false, "gsettings changed" );
@@ -731,6 +740,16 @@ public class OutlineTable : DrawingArea {
       return( title );
     } else {
       return( null );
+    }
+  }
+
+  //-------------------------------------------------------------
+  // Clears the editable status within the outline.
+  public void unedit_text() {
+    if( is_node_editable() || is_note_editable() ) {
+      set_node_mode( selected, NodeMode.SELECTED );
+    } else if( is_title_editable() ) {
+      set_title_editable( false );
     }
   }
 
@@ -1358,7 +1377,7 @@ public class OutlineTable : DrawingArea {
   //-------------------------------------------------------------
   // Serializes the selected text for copy.
   public string? serialize_text_for_copy( CanvasText ct ) {
-    var ft = ct.get_selected_formatted_text( this );
+    var ft = ct.get_selected_formatted_text();
     if( ft != null ) {
       string    str;
       Xml.Doc*  doc  = new Xml.Doc( "1.0" );

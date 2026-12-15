@@ -187,11 +187,14 @@ public class Exporter : Box {
 
     dialog.save.begin( _win, null, (obj, res) => {
       try {
-        var file = dialog.save.end( res );
+        var file  = dialog.save.end( res );
+        var table = _win.get_current_table();
+
+        table.unedit_text();
 
         // Perform the export
         var fname = file.get_path();
-        export.export( fname = _win.repair_filename( fname, export.extensions ), _win.get_current_table() );
+        export.export( fname = _win.repair_filename( fname, export.extensions ), table );
         Utils.store_chooser_folder( fname, false );
 
         // Generate notification to indicate that the export completed

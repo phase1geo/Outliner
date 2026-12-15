@@ -30,7 +30,9 @@ public delegate void LineFunc( double top, double bottom );
 public class CanvasText : Object {
 
   // Member variables
+  private OutlineTable   _table;
   private FormattedText  _text;
+  private FormattedText  _nomarkup_text;
   private bool           _edit         = false;
   private int            _cursor       = 0;   // Location of the cursor when editing
   private int            _column       = 0;   // Character column to use when moving vertically
@@ -54,6 +56,11 @@ public class CanvasText : Object {
   public FormattedText text {
     get {
       return( _text );
+    }
+  }
+  public FormattedText stripped_text {
+    get {
+      return( _nomarkup_text );
     }
   }
   public double posx   { get; set; default = 0; }
@@ -88,6 +95,7 @@ public class CanvasText : Object {
       if( _edit != value ) {
         _edit = value;
         if( !_edit ) {
+          _nomarkup_text = new FormattedText.copy_clean( _table, _text );
           clear_selection( "edit" );
         } else {
           var last = text.text.char_count();
@@ -117,11 +125,13 @@ public class CanvasText : Object {
   //-------------------------------------------------------------
   // Default constructor
   public CanvasText( OutlineTable table, double max_width ) {
-    _text         = new FormattedText( table );
+    _table         = table;
+    _text          = new FormattedText( table );
     _text.changed.connect( text_changed );
-    _max_width    = max_width;
-    _line_layout  = table.create_pango_layout( "M" );
-    _pango_layout = table.create_pango_layout( null );
+    _nomarkup_text = new FormattedText( table );
+    _max_width     = max_width;
+    _line_layout   = table.create_pango_layout( "M" );
+    _pango_layout  = table.create_pango_layout( null );
     _pango_layout.set_wrap( Pango.WrapMode.WORD_CHAR );
     _pango_layout.set_width( (int)_max_width * Pango.SCALE );
     initialize_font_description();
@@ -131,11 +141,13 @@ public class CanvasText : Object {
   //-------------------------------------------------------------
   // Constructor initializing string
   public CanvasText.with_text( OutlineTable table, double max_width, string txt ) {
-    _text         = new FormattedText.with_text( table, txt );
+    _table         = table;
+    _text          = new FormattedText.with_text( table, txt );
     _text.changed.connect( text_changed );
-    _max_width    = max_width;
-    _line_layout  = table.create_pango_layout( "M" );
-    _pango_layout = table.create_pango_layout( txt );
+    _nomarkup_text = new FormattedText.copy_clean( table, _text );
+    _max_width     = max_width;
+    _line_layout   = table.create_pango_layout( "M" );
+    _pango_layout  = table.create_pango_layout( txt );
     _pango_layout.set_wrap( Pango.WrapMode.WORD_CHAR );
     _pango_layout.set_width( (int)_max_width * Pango.SCALE );
     initialize_font_description();
@@ -145,12 +157,14 @@ public class CanvasText : Object {
   //-------------------------------------------------------------
   // Constructor which is cloned from the given FormattedText
   public CanvasText.clone_from( OutlineTable table, double max_width, CanvasText ct ) {
-    _text         = ct.text;
+    _table         = table;
+    _text          = ct.text;
     _text.changed.connect( text_changed );
-    _max_width    = max_width;
-    _font_size    = ct._font_size;
-    _line_layout  = table.create_pango_layout( "M" );
-    _pango_layout = table.create_pango_layout( ct.text.text );
+    _nomarkup_text = ct.stripped_text;
+    _max_width     = max_width;
+    _font_size     = ct._font_size;
+    _line_layout   = table.create_pango_layout( "M" );
+    _pango_layout  = table.create_pango_layout( ct.text.text );
     _pango_layout.set_wrap( Pango.WrapMode.WORD_CHAR );
     _pango_layout.set_width( (int)_max_width * Pango.SCALE );
     initialize_font_description();
@@ -174,6 +188,7 @@ public class CanvasText : Object {
     _max_width = ct._max_width;
     _font_size = ct._font_size;
     _text.copy( ct.text );
+    _nomarkup_text.copy( ct.stripped_text );
     _line_layout.set_font_description( ct._pango_layout.get_font_description() );
     _pango_layout.set_font_description( ct._pango_layout.get_font_description() );
     _pango_layout.set_width( (int)_max_width * Pango.SCALE );
@@ -185,6 +200,7 @@ public class CanvasText : Object {
   public void clone( FormattedText text ) {
     _text = text;
     _text.changed.connect( text_changed );
+    _nomarkup_text = new FormattedText.copy_clean( _table, _text );
     update_size( true );
   }
 
@@ -256,9 +272,10 @@ public class CanvasText : Object {
     extra = "";
     if( _pango_layout.xy_to_index( adjusted_x, adjusted_y, out cursor, out trailing ) ) {
       var cindex = text.text.char_count( cursor + trailing );
+      var layout_text = edit ? _text : _nomarkup_text;
       FormatTag[] tags = { FormatTag.URL, FormatTag.TAG };
       foreach( FormatTag t in tags ) {
-        var e = text.get_tag_extra_at_index( t, cindex );
+        var e = layout_text.get_tag_extra_at_index( t, cindex );
         if( e != null ) {
           tag   = t;
           extra = e;
@@ -315,6 +332,7 @@ public class CanvasText : Object {
     for( Xml.Node* it = n->children; it != null; it = it->next ) {
       if( (it->type == Xml.ElementType.ELEMENT_NODE) && (it->name == "text" ) )  {
         _text.load( it );
+        _nomarkup_text = new FormattedText.copy_clean( _table, _text );
         update_size( false );
       }
     }
@@ -358,6 +376,9 @@ public class CanvasText : Object {
   //-------------------------------------------------------------
   // Called whenever the text changes
   private void text_changed() {
+    if( !edit ) {
+      _nomarkup_text = new FormattedText.copy_clean( _table, _text );
+    }
     update_size( true );
   }
 
@@ -366,8 +387,9 @@ public class CanvasText : Object {
   public void update_size( bool call_resized = true ) {
     if( _pango_layout != null ) {
       int text_width, text_height;
-      _pango_layout.set_text( _text.text, -1 );
-      _pango_layout.set_attributes( _text.get_attributes() );
+      var layout_text = edit ? _text : _nomarkup_text;
+      _pango_layout.set_text( layout_text.text, -1 );
+      _pango_layout.set_attributes( layout_text.get_attributes() );
       _pango_layout.get_size( out text_width, out text_height );
       _width  = (text_width  / Pango.SCALE);
       _height = (text_height / Pango.SCALE);
@@ -391,6 +413,12 @@ public class CanvasText : Object {
     int line;
     var cpos = text.text.index_of_nth_char( _cursor );
     _pango_layout.index_to_line_x( cpos, false, out line, out _column );
+  }
+
+  //-------------------------------------------------------------
+  // Sets the header depth of the text to the given value.
+  public void set_header_depth( int depth ) {
+    _text.header_depth = depth;
   }
 
   //-------------------------------------------------------------
@@ -1002,11 +1030,11 @@ public class CanvasText : Object {
   //-------------------------------------------------------------
   // Returns a populated FormattedText instance containing the
   // selected text range
-  public FormattedText? get_selected_formatted_text( OutlineTable table ) {
+  public FormattedText? get_selected_formatted_text() {
     if( _selstart != _selend ) {
       var spos = text.text.index_of_nth_char( _selstart );
       var epos = text.text.index_of_nth_char( _selend );
-      return( new FormattedText.copy_range( table, text, spos, epos ) );
+      return( new FormattedText.copy_range( _table, text, spos, epos ) );
     }
     return( null );
   }
@@ -1140,7 +1168,7 @@ public class CanvasText : Object {
   //-------------------------------------------------------------
   // Adds Cairo tags to the embedded URL links.
   private void add_link_tags( Cairo.Context ctx, Pango.Layout layout, double x, double y ) {
-    var tags = _text.get_full_tags_in_range( FormatTag.URL, 0, _text.text.length );
+    var tags = _nomarkup_text.get_full_tags_in_range( FormatTag.URL, 0, _nomarkup_text.text.length );
     for( int i=0; i<tags.length; i++ ) {
       var tag = get_cairo_tag( ctx, layout, tags.index( i ), x, y );
       ctx.tag_begin( Cairo.TAG_LINK, tag );
@@ -1156,7 +1184,8 @@ public class CanvasText : Object {
 
     if( copy_layout ) {
       layout = _pango_layout.copy();
-      layout.set_attributes( _text.get_attributes_from_theme( theme ) );
+      var layout_text = edit ? _text : _nomarkup_text;
+      layout.set_attributes( layout_text.get_attributes_from_theme( theme ) );
     }
 
     if( alpha < 1.0 ) {
