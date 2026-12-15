@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.phase1geo.outliner\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 21:41-0600\n"
+"POT-Creation-Date: 2026-12-14 23:19-0600\n"
 "PO-Revision-Date: 2023-05-21 10:26+0200\n"
 "Last-Translator: Alexandre Prokoudine <alexandre.prokoudine@gmail.com>\n"
 "Language-Team: Russian <gnome-cyr@lists.gnome.org>\n"
@@ -30,10 +30,11 @@ msgid "Copyright © 2018-2026 Trevor Williams"
 msgstr ""
 
 #: src/About.vala:43
-msgid "Outliner in AppCenter"
-msgstr ""
+#, fuzzy
+msgid "Outliner in GitHub"
+msgstr "Outliner"
 
-#: src/Application.vala:48 src/MainWindow.vala:129 src/MainWindow.vala:1325
+#: src/Application.vala:48 src/MainWindow.vala:130 src/MainWindow.vala:1332
 msgid "Outliner"
 msgstr "Outliner"
 
@@ -73,11 +74,11 @@ msgstr "Параметры экспорта"
 msgid "Export As %s"
 msgstr "Экспортировать как %s"
 
-#: src/Exporter.vala:183 src/MainWindow.vala:768
+#: src/Exporter.vala:183 src/MainWindow.vala:769
 msgid "Export"
 msgstr "Экспортировать"
 
-#: src/Exporter.vala:198
+#: src/Exporter.vala:201
 msgid "Minder Export Completed"
 msgstr "Экспорт в файл Minder завершён"
 
@@ -135,7 +136,7 @@ msgstr "Режим отступа"
 msgid "Export using indentation spaces"
 msgstr "Экспортировать с отступами пробелами"
 
-#: src/exports/ExportPDF.vala:29
+#: src/exports/ExportPDF.vala:35
 msgid "PDF"
 msgstr "PDF"
 
@@ -856,170 +857,170 @@ msgstr "URL:"
 msgid "Apply"
 msgstr "Применить"
 
-#: src/LinkEditor.vala:67 src/MainWindow.vala:1151
+#: src/LinkEditor.vala:67 src/MainWindow.vala:1158
 msgid "Cancel"
 msgstr "Отмена"
 
-#: src/MainWindow.vala:167 data/io.github.phase1geo.outliner.shortcuts.ui:21
+#: src/MainWindow.vala:168 data/io.github.phase1geo.outliner.shortcuts.ui:21
 msgid "New File"
 msgstr "Создать документ"
 
-#: src/MainWindow.vala:172 src/MainWindow.vala:1217
+#: src/MainWindow.vala:173 src/MainWindow.vala:1224
 #: data/io.github.phase1geo.outliner.shortcuts.ui:28
 msgid "Open File"
 msgstr "Открыть документ"
 
-#: src/MainWindow.vala:177 data/io.github.phase1geo.outliner.shortcuts.ui:42
+#: src/MainWindow.vala:178 data/io.github.phase1geo.outliner.shortcuts.ui:42
 msgid "Save File As"
 msgstr "Сохранить файл как"
 
-#: src/MainWindow.vala:184 src/UndoBuffer.vala:87
+#: src/MainWindow.vala:185 src/UndoBuffer.vala:87
 msgid "Undo"
 msgstr "Отменить"
 
-#: src/MainWindow.vala:191 src/UndoBuffer.vala:94
+#: src/MainWindow.vala:192 src/UndoBuffer.vala:94
 msgid "Redo"
 msgstr "Вернуть"
 
-#: src/MainWindow.vala:314
+#: src/MainWindow.vala:315
 msgid "Unnamed Document"
 msgstr "Безымянный документ"
 
-#: src/MainWindow.vala:631
+#: src/MainWindow.vala:632
 msgid "Search"
 msgstr "Найти"
 
-#: src/MainWindow.vala:670
+#: src/MainWindow.vala:671
 msgid "<b>Text Statistics</b>"
 msgstr "<b>Статистика текста</b>"
 
-#: src/MainWindow.vala:677
+#: src/MainWindow.vala:678
 msgid "Characters:"
 msgstr "Символов:"
 
-#: src/MainWindow.vala:678
+#: src/MainWindow.vala:679
 msgid "Words:"
 msgstr "Слов:"
 
-#: src/MainWindow.vala:679
+#: src/MainWindow.vala:680
 msgid "Rows:"
 msgstr "Рядов:"
 
-#: src/MainWindow.vala:683
+#: src/MainWindow.vala:684
 msgid "<b>Checkbox Statistics</b>"
 msgstr "<b>Статистика по задачам</b>"
 
-#: src/MainWindow.vala:690
+#: src/MainWindow.vala:691
 msgid "Total:"
 msgstr "Всего:"
 
-#: src/MainWindow.vala:691
+#: src/MainWindow.vala:692
 msgid "Incomplete:"
 msgstr "Не завершено:"
 
-#: src/MainWindow.vala:692
+#: src/MainWindow.vala:693
 msgid "In Progress:"
 msgstr "В процессе:"
 
-#: src/MainWindow.vala:693
+#: src/MainWindow.vala:694
 msgid "Completed:"
 msgstr "Завершено:"
 
-#: src/MainWindow.vala:701
+#: src/MainWindow.vala:702
 msgid "Statistics"
 msgstr "Статистика"
 
-#: src/MainWindow.vala:753
+#: src/MainWindow.vala:754
 msgid "Print…"
 msgstr "Печать…"
 
-#: src/MainWindow.vala:782
+#: src/MainWindow.vala:783
 msgid "Theme:"
 msgstr "Тема:"
 
-#: src/MainWindow.vala:860
+#: src/MainWindow.vala:861
 msgid "Enumeration Style:"
 msgstr "Стиль нумерации:"
 
-#: src/MainWindow.vala:887
+#: src/MainWindow.vala:888
 msgid "Condensed Mode:"
 msgstr "Компактный режим:"
 
-#: src/MainWindow.vala:911
+#: src/MainWindow.vala:913
 msgid "Show Checkboxes"
 msgstr "Показывать чекбоксы"
 
-#: src/MainWindow.vala:935
+#: src/MainWindow.vala:938
 msgid "Show Depth Lines"
 msgstr "Показывать линии вложенности"
 
-#: src/MainWindow.vala:959
+#: src/MainWindow.vala:963
 msgid "Enable Blank Rows"
 msgstr "Включить пустые ряды"
 
-#: src/MainWindow.vala:983
+#: src/MainWindow.vala:988
 msgid "Enable Header Auto-Sizing"
 msgstr "Включить автоподбор размера заголовка"
 
-#: src/MainWindow.vala:1007
+#: src/MainWindow.vala:1013
 msgid "Enable Markdown Highlighting"
 msgstr "Включить форматирование Markdown"
 
-#: src/MainWindow.vala:1036
+#: src/MainWindow.vala:1043
 #, fuzzy
 msgid "Edit Title"
 msgstr "Изменить текст"
 
-#: src/MainWindow.vala:1039 src/Preferences.vala:46
+#: src/MainWindow.vala:1046 src/Preferences.vala:46
 msgid "Preferences"
 msgstr "Параметры"
 
-#: src/MainWindow.vala:1040
+#: src/MainWindow.vala:1047
 msgid "Shortcuts Cheatsheet"
 msgstr "Справка по клавиатурным комбинациям"
 
-#: src/MainWindow.vala:1041
+#: src/MainWindow.vala:1048
 msgid "Documentation"
 msgstr ""
 
-#: src/MainWindow.vala:1042 src/ReleaseNotes.vala:37
+#: src/MainWindow.vala:1049 src/ReleaseNotes.vala:37
 msgid "Release Notes"
 msgstr ""
 
-#: src/MainWindow.vala:1045
+#: src/MainWindow.vala:1052
 msgid "Enter Distraction-Free Mode"
 msgstr "Режим без отвлекающих факторов"
 
-#: src/MainWindow.vala:1048
+#: src/MainWindow.vala:1055
 #, fuzzy
 msgid "About Outliner"
 msgstr "Outliner"
 
-#: src/MainWindow.vala:1072
+#: src/MainWindow.vala:1079
 msgid "Properties"
 msgstr "Свойства"
 
-#: src/MainWindow.vala:1142
+#: src/MainWindow.vala:1149
 msgid "Save current unnamed document?"
 msgstr "Сохранить текущий безымянный документ?"
 
-#: src/MainWindow.vala:1143
+#: src/MainWindow.vala:1150
 msgid "Changes will be permanently lost if not saved."
 msgstr "Если не сохранить документ, изменения будут утрачены навсегда."
 
-#: src/MainWindow.vala:1148
+#: src/MainWindow.vala:1155
 msgid "Discard Changes"
 msgstr "Отказаться от изменений"
 
-#: src/MainWindow.vala:1154 src/MainWindow.vala:1334
+#: src/MainWindow.vala:1161 src/MainWindow.vala:1341
 msgid "Save"
 msgstr "Сохранить"
 
-#: src/MainWindow.vala:1218
+#: src/MainWindow.vala:1225
 msgid "Open"
 msgstr "Открыть"
 
-#: src/MainWindow.vala:1333
+#: src/MainWindow.vala:1340
 msgid "Save File"
 msgstr "Сохранить документ"
 
@@ -1193,32 +1194,32 @@ msgstr "Показывать нумерацию как в плане (напри
 msgid "Shows section enumeration (ex., 2., 2.1., 2.1.3.)"
 msgstr "Показывать нумерацию как в разделах (например, 2., 2.1., 2.1.3.)"
 
-#: src/OutlineTable.vala:926
+#: src/OutlineTable.vala:945
 msgid "Exit Focus Mode"
 msgstr "Выйти из режима фокусировки"
 
-#: src/OutlineTable.vala:1011
+#: src/OutlineTable.vala:1030
 msgid "Show note"
 msgstr "Показать примечание"
 
-#: src/OutlineTable.vala:1011
+#: src/OutlineTable.vala:1030
 msgid "Hide note"
 msgstr "Скрыть примечание"
 
-#: src/OutlineTable.vala:1015
+#: src/OutlineTable.vala:1034
 #, c-format
 msgid "%u subrows"
 msgstr "%u субрядов"
 
-#: src/OutlineTable.vala:2263
+#: src/OutlineTable.vala:2282
 msgid "Title"
 msgstr "Название"
 
-#: src/OutlineTable.vala:2686
+#: src/OutlineTable.vala:2705
 msgid "In Focus Mode.  Hit the Escape key to exit."
 msgstr "В режиме фокусировки. Нажмите Escape для выхода."
 
-#: src/OutlineTable.vala:2716
+#: src/OutlineTable.vala:2735
 msgid "Hit the Escape key to exit."
 msgstr "Нажмите Escape, чтобы выйти"
 

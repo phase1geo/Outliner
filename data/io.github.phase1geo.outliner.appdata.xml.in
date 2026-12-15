@@ -67,11 +67,20 @@
     </custom>
     <content_rating type="oars-1.1" />
     <releases>
-      <release version="2.0.2" date="2026-12-01">
+      <release version="2.0.2" date="2026-12-15">
         <description>
+          <p>Changes</p>
+          <ul>
+            <li>Changed link of Outliner website in About window from AppCenter to GitHub.</li>
+            <li>Enhanced release notes parser and displayer.</li>
+            <li>Improved PDF export to make links clickable and properly paginate output for longer outlines.</li>
+            <li>Changed outline items to display rendered Markdown text without markup when not being edited.</li>
+          </ul>
           <p>Bug Fixes</p>
           <ul>
-            <li>Fixing issues with displaying release notes in Flatpak.</li>
+            <li>Fixed issues with displaying release notes in Flatpak.</li>
+            <li>Fixed issues with auto-size depth preference changes not immediately impacting outline.</li>
+            <li>Fixed display of preference switch state.</li>
           </ul>
         </description>
       </release>
