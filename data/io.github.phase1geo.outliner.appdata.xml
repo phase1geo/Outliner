@@ -119,6 +119,7 @@
           <li>Fixed issues with auto-size depth preference changes not immediately impacting outline.</li>
           <li>Fixed display of preference switch state.</li>
           <li>Fixed critical error when cancelling format bar from showing before it is shown.</li>
+          <li>Fixed exporter to set initial folder to last used folder.</li>
         </ul>
       </description>
     </release>

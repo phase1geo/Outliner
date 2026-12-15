@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.phase1geo.outliner\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 23:32-0600\n"
+"POT-Creation-Date: 2026-12-14 23:57-0600\n"
 "PO-Revision-Date: 2023-05-21 10:26+0200\n"
 "Last-Translator: Alexandre Prokoudine <alexandre.prokoudine@gmail.com>\n"
 "Language-Team: Russian <gnome-cyr@lists.gnome.org>\n"
@@ -78,7 +78,7 @@ msgstr "Экспортировать как %s"
 msgid "Export"
 msgstr "Экспортировать"
 
-#: src/Exporter.vala:201
+#: src/Exporter.vala:203
 msgid "Minder Export Completed"
 msgstr "Экспорт в файл Minder завершён"
 
