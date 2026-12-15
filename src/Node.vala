@@ -485,14 +485,10 @@ public class Node {
   // Update the header_depth of the name text to match our depth
   // if auto-sizing is enabled
   private void auto_size() {
-    var orig_depth = name.text.header_depth;
     if( _ot.auto_sizing && (_depth <= _ot.auto_size_depth) ) {
-      name.text.header_depth = _depth;
+      name.set_header_depth( _depth );
     } else {
-      name.text.header_depth = 0;
-    }
-    if( orig_depth != name.text.header_depth ) {
-      name.update_size();
+      name.set_header_depth( 0 );
     }
   }
 

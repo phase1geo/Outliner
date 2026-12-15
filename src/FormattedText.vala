@@ -721,10 +721,11 @@ public class FormattedText {
     }
   }
 
-  private static TagAttr[]  _attr_tags = null;
-  private TagInfo[]         _formats   = new TagInfo[FormatTag.LENGTH];
-  private string            _text      = "";
-  private Array<TextParser> _parsers   = new Array<TextParser>();
+  private static TagAttr[]  _attr_tags    = null;
+  private TagInfo[]         _formats      = new TagInfo[FormatTag.LENGTH];
+  private string            _text         = "";
+  private Array<TextParser> _parsers      = new Array<TextParser>();
+  private int               _header_depth = 0;
 
   public signal void changed();
 
@@ -733,7 +734,17 @@ public class FormattedText {
       return( _text );
     }
   }
-	public int header_depth { set; get; default = 0; }
+	public int header_depth {
+    get {
+      return( _header_depth );
+    }
+    set {
+      if( _header_depth != value ) {
+        _header_depth = value;
+        changed();
+      }
+    }
+  }
 
   //-------------------------------------------------------------
   // Default copy constructor
@@ -770,6 +781,7 @@ public class FormattedText {
     for( int i=0; i<FormatTag.LENGTH-3; i++ ) {
       _formats[i].copy( other._formats[i] );
     }
+    _header_depth = other._header_depth;
     var ranges = other._formats[FormatTag.SYNTAX].info;
     for( int i=(int)(ranges.length - 1); i>=0; i-- ) {
       var range = ranges.index( i );
