@@ -268,7 +268,7 @@ public class CanvasText : Object {
     extra = "";
     if( _pango_layout.xy_to_index( adjusted_x, adjusted_y, out cursor, out trailing ) ) {
       var cindex = text.text.char_count( cursor + trailing );
-      var layout_text = edit ? _text : _nomarkup_text;
+      var layout_text = (edit || !_table.hide_markdown) ? _text : _nomarkup_text;
       FormatTag[] tags = { FormatTag.URL, FormatTag.TAG };
       foreach( FormatTag t in tags ) {
         var e = layout_text.get_tag_extra_at_index( t, cindex );
@@ -383,7 +383,7 @@ public class CanvasText : Object {
   public void update_size( bool call_resized = true ) {
     if( _pango_layout != null ) {
       int text_width, text_height;
-      var layout_text = edit ? _text : _nomarkup_text;
+      var layout_text = (edit || !_table.hide_markdown) ? _text : _nomarkup_text;
       _pango_layout.set_text( layout_text.text, -1 );
       _pango_layout.set_attributes( layout_text.get_attributes() );
       _pango_layout.get_size( out text_width, out text_height );
@@ -1180,7 +1180,7 @@ public class CanvasText : Object {
 
     if( copy_layout ) {
       layout = _pango_layout.copy();
-      var layout_text = edit ? _text : _nomarkup_text;
+      var layout_text = (edit || !_table.hide_markdown) ? _text : _nomarkup_text;
       layout.set_attributes( layout_text.get_attributes_from_theme( theme ) );
     }
 

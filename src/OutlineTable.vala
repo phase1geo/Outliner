@@ -91,6 +91,7 @@ public class OutlineTable : DrawingArea {
   private Tagger          _tagger;
   private TextCompletion  _completion;
   private bool            _markdown;
+  private bool            _hide_markdown;
   private bool            _parse_urls;
   private bool            _blank_rows;
 	private bool            _auto_sizing;
@@ -276,6 +277,19 @@ public class OutlineTable : DrawingArea {
       }
     }
   }
+  public bool hide_markdown {
+    get {
+      return( _hide_markdown );
+    }
+    set {
+      if( _hide_markdown != value ) {
+        _hide_markdown = value;
+        hide_markdown_changed();
+        queue_draw();
+        changed();
+      }
+    }
+  }
   public bool parse_urls {
     get {
       return( _parse_urls );
@@ -355,6 +369,7 @@ public class OutlineTable : DrawingArea {
   public signal void cursor_changed();
   public signal void show_tasks_changed();
   public signal void markdown_changed();
+  public signal void hide_markdown_changed();
   public signal void parse_urls_changed();
   public signal void auto_size_changed();
   public signal void focus_mode( string? msg );
@@ -407,6 +422,7 @@ public class OutlineTable : DrawingArea {
     _show_tasks      = Outliner.settings.get_boolean( "default-show-tasks" );
     _show_depth      = Outliner.settings.get_boolean( "default-show-depth" );
     _markdown        = Outliner.settings.get_boolean( "default-markdown-enabled" );
+    _hide_markdown   = Outliner.settings.get_boolean( "hide-markdown-syntax-after-edit" );
     _blank_rows      = Outliner.settings.get_boolean( "enable-blank-rows" );
 		_auto_sizing     = Outliner.settings.get_boolean( "enable-auto-sizing" );
 		_auto_size_depth = Outliner.settings.get_int( "auto-sizing-depth" );
@@ -418,6 +434,7 @@ public class OutlineTable : DrawingArea {
     Outliner.settings.changed.connect(() => {
       tasks_on_right  = Outliner.settings.get_boolean( "checkboxes-on-right" );
       auto_size_depth = Outliner.settings.get_int( "auto-sizing-depth" );
+      hide_markdown   = Outliner.settings.get_boolean( "hide-markdown-syntax-after-edit" );
       _min_depth      = Outliner.settings.get_boolean( "minimum-depth-line-display" );
       parse_urls      = Outliner.settings.get_boolean( "auto-parse-embedded-urls" );
       if( root_node.children.length > 0 ) {

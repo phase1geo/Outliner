@@ -121,6 +121,10 @@ public class Preferences : Granite.Dialog {
     grid.attach( make_switch( "default-markdown-enabled" ), 1, row );
     row++;
 
+    grid.attach( make_label( _( "Hide Markdown syntax when row/note is not being edited" ) ), 0, row );
+    grid.attach( make_switch( "hide-markdown-syntax-after-edit" ), 1, row );
+    row++;
+
     grid.attach( make_label( _( "Enable Unicode input" ) ), 0, row );
     grid.attach( make_switch( "default-unicode-enabled" ), 1, row );
     row++;

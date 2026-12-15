@@ -334,6 +334,7 @@ public class Node {
     update_width();
     table_zoom_changed();
     table_markdown_changed();
+    table_hide_markdown_changed();
     table_parse_urls_changed();
 
     // Detect any size changes by the drawing area
@@ -342,6 +343,7 @@ public class Node {
     ot.theme_changed.connect( table_theme_changed );
     ot.show_tasks_changed.connect( update_height_from_resize );
     ot.markdown_changed.connect( table_markdown_changed );
+    ot.hide_markdown_changed.connect( table_hide_markdown_changed );
     ot.parse_urls_changed.connect( table_parse_urls_changed );
     ot.auto_size_changed.connect( table_auto_size_changed );
 
@@ -390,6 +392,7 @@ public class Node {
     update_width();
     table_zoom_changed();
     table_markdown_changed();
+    table_hide_markdown_changed();
     table_parse_urls_changed();
 
     // Detect any size changes by the drawing area
@@ -398,6 +401,7 @@ public class Node {
     ot.theme_changed.connect( table_theme_changed );
     ot.show_tasks_changed.connect( update_height_from_resize );
     ot.markdown_changed.connect( table_markdown_changed );
+    ot.hide_markdown_changed.connect( table_hide_markdown_changed );
     ot.parse_urls_changed.connect( table_parse_urls_changed );
     ot.auto_size_changed.connect( table_auto_size_changed );
 
@@ -411,6 +415,7 @@ public class Node {
     _ot.theme_changed.disconnect( table_theme_changed );
     _ot.show_tasks_changed.disconnect( update_height_from_resize );
     _ot.markdown_changed.disconnect( table_markdown_changed );
+    _ot.hide_markdown_changed.disconnect( table_hide_markdown_changed );
     _ot.parse_urls_changed.disconnect( table_parse_urls_changed );
     _ot.auto_size_changed.disconnect( table_auto_size_changed );
   }
@@ -461,6 +466,14 @@ public class Node {
       _name.text.remove_parser( _ot.markdown_parser );
       _note.text.remove_parser( _ot.markdown_parser );
     }
+  }
+
+  //-------------------------------------------------------------
+  // If the table hide_markdown has changed, update the name and note
+  // sizes.
+  private void table_hide_markdown_changed() {
+    _name.update_size( true );
+    _note.update_size( true );
   }
 
   //-------------------------------------------------------------
