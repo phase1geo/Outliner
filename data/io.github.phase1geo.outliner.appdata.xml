@@ -100,8 +100,14 @@
   </custom>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="2.0.2" date="2026-12-15">
+    <release version="2.1.0" date="2026-12-15">
       <description>
+        <p>New</p>
+        <p xml:lang="nl">Nieuw</p>
+        <p xml:lang="fr">Nouveau</p>
+        <ul>
+          <li>Added preference item to control Markdown syntax hiding when a row or note is not being edited.</li>
+        </ul>
         <p>Changes</p>
         <p xml:lang="nl">Wijzigingen</p>
         <p xml:lang="fr">Modifications</p>
@@ -109,7 +115,6 @@
           <li>Changed link of Outliner website in About window from AppCenter to GitHub.</li>
           <li>Enhanced release notes parser and displayer.</li>
           <li>Improved PDF export to make links clickable and properly paginate output for longer outlines.</li>
-          <li>Changed outline items to display rendered Markdown text without markup when not being edited.</li>
         </ul>
         <p>Bug Fixes</p>
         <p xml:lang="nl">Foutoplossingen</p>

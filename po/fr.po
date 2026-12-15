@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.phase1geo.outliner\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 23:57-0600\n"
+"POT-Creation-Date: 2026-12-15 09:45-0600\n"
 "PO-Revision-Date: 2020-04-10 21:50+0200\n"
 "Last-Translator: Nathan Bonnemains (@NathanBnm)\n"
 "Language-Team: none\n"
@@ -184,7 +184,7 @@ msgstr "Exposant"
 msgid "Subscript"
 msgstr "Indice"
 
-#: src/FormatBar.vala:118 src/Node.vala:57 src/Preferences.vala:446
+#: src/FormatBar.vala:118 src/Node.vala:57 src/Preferences.vala:450
 msgid "None"
 msgstr "Aucun"
 
@@ -1204,32 +1204,32 @@ msgstr "Affiche une énumération de type plan (par ex. I., A., 1.)"
 msgid "Shows section enumeration (ex., 2., 2.1., 2.1.3.)"
 msgstr "Affiche une énumération de type section (par ex. 2., 2.1., 2.1.3.)"
 
-#: src/OutlineTable.vala:945
+#: src/OutlineTable.vala:962
 msgid "Exit Focus Mode"
 msgstr ""
 
-#: src/OutlineTable.vala:1030
+#: src/OutlineTable.vala:1047
 msgid "Show note"
 msgstr "Afficher la note"
 
-#: src/OutlineTable.vala:1030
+#: src/OutlineTable.vala:1047
 msgid "Hide note"
 msgstr "Masquer la note"
 
-#: src/OutlineTable.vala:1034
+#: src/OutlineTable.vala:1051
 #, c-format
 msgid "%u subrows"
 msgstr ""
 
-#: src/OutlineTable.vala:2282
+#: src/OutlineTable.vala:2299
 msgid "Title"
 msgstr ""
 
-#: src/OutlineTable.vala:2719
+#: src/OutlineTable.vala:2736
 msgid "In Focus Mode.  Hit the Escape key to exit."
 msgstr ""
 
-#: src/OutlineTable.vala:2749
+#: src/OutlineTable.vala:2766
 msgid "Hit the Escape key to exit."
 msgstr ""
 
@@ -1274,116 +1274,120 @@ msgid "Enable Markdown syntax by default"
 msgstr ""
 
 #: src/Preferences.vala:124
-msgid "Enable Unicode input"
+msgid "Hide Markdown syntax when row/note is not being edited"
 msgstr ""
 
 #: src/Preferences.vala:128
-msgid "Enable tag auto-completion"
+msgid "Enable Unicode input"
 msgstr ""
 
 #: src/Preferences.vala:132
-msgid "Maximum auto-completion items shown"
+msgid "Enable tag auto-completion"
 msgstr ""
 
 #: src/Preferences.vala:136
+msgid "Maximum auto-completion items shown"
+msgstr ""
+
+#: src/Preferences.vala:140
 msgid "Show release notes on startup after upgrade"
 msgstr ""
 
-#: src/Preferences.vala:151
+#: src/Preferences.vala:155
 msgid "Hide themes not matching visual style"
 msgstr ""
 
-#: src/Preferences.vala:155
+#: src/Preferences.vala:159
 #, fuzzy
 msgid "Default theme"
 msgstr "Par défaut"
 
-#: src/Preferences.vala:159
+#: src/Preferences.vala:163
 msgid "Title font"
 msgstr ""
 
-#: src/Preferences.vala:163
+#: src/Preferences.vala:167
 #, fuzzy
 msgid "Row font"
 msgstr "Déplacement"
 
-#: src/Preferences.vala:167
+#: src/Preferences.vala:171
 #, fuzzy
 msgid "Note font"
 msgstr "Déplacement"
 
-#: src/Preferences.vala:171
+#: src/Preferences.vala:175
 msgid "Position checkboxes on right"
 msgstr ""
 
-#: src/Preferences.vala:175
+#: src/Preferences.vala:179
 msgid "Enable blank rows by default"
 msgstr ""
 
-#: src/Preferences.vala:179
+#: src/Preferences.vala:183
 msgid "Enable row auto-sizing by default"
 msgstr ""
 
-#: src/Preferences.vala:181
+#: src/Preferences.vala:185
 msgid "Automatically size row fonts based on row depth."
 msgstr ""
 
-#: src/Preferences.vala:184
+#: src/Preferences.vala:188
 msgid "Auto-size rows up to depth"
 msgstr ""
 
-#: src/Preferences.vala:257
+#: src/Preferences.vala:261
 msgid "Double-click to edit shortcut.  Select + Delete to remove shortcut."
 msgstr ""
 
-#: src/Preferences.vala:258
+#: src/Preferences.vala:262
 msgid "Escape to cancel.  Press key combination to set."
 msgstr ""
 
-#: src/Preferences.vala:266
+#: src/Preferences.vala:270
 #, fuzzy
 msgid "Set Outliner Defaults"
 msgstr "Raccourcis de Outliner"
 
-#: src/Preferences.vala:269
+#: src/Preferences.vala:273
 #, fuzzy
 msgid "Clear All Shortcuts"
 msgstr "Raccourcis de Outliner"
 
-#: src/Preferences.vala:278
+#: src/Preferences.vala:282
 #, fuzzy
 msgid "Search commands"
 msgstr "Commandes des lignes"
 
-#: src/Preferences.vala:280
+#: src/Preferences.vala:284
 #, fuzzy
 msgid "Search shortcuts"
 msgstr "Raccourcis de Outliner"
 
-#: src/Preferences.vala:447
+#: src/Preferences.vala:451
 #, fuzzy
 msgid "Enter shortcut"
 msgstr "Raccourcis de Outliner"
 
-#: src/Preferences.vala:615
+#: src/Preferences.vala:619
 msgid "Unable to set new shortcut due to conflicts"
 msgstr ""
 
-#: src/Preferences.vala:616
+#: src/Preferences.vala:620
 #, c-format
 msgid "%s conflicts with '%s'"
 msgstr ""
 
-#: src/Preferences.vala:679
+#: src/Preferences.vala:683
 #, fuzzy
 msgid "Clear all shortcuts?"
 msgstr "Raccourcis de Outliner"
 
-#: src/Preferences.vala:679 src/Preferences.vala:690
+#: src/Preferences.vala:683 src/Preferences.vala:694
 msgid "Current shortcut settings will be lost"
 msgstr ""
 
-#: src/Preferences.vala:690
+#: src/Preferences.vala:694
 #, fuzzy
 msgid "Use Outliner Default Shortcuts?"
 msgstr "Raccourcis de Outliner"

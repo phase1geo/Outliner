@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.phase1geo.outliner\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 23:57-0600\n"
+"POT-Creation-Date: 2026-12-15 09:45-0600\n"
 "PO-Revision-Date: 2023-05-21 10:26+0200\n"
 "Last-Translator: Alexandre Prokoudine <alexandre.prokoudine@gmail.com>\n"
 "Language-Team: Russian <gnome-cyr@lists.gnome.org>\n"
@@ -184,7 +184,7 @@ msgstr "Верхний индекс"
 msgid "Subscript"
 msgstr "Нижний индекс"
 
-#: src/FormatBar.vala:118 src/Node.vala:57 src/Preferences.vala:446
+#: src/FormatBar.vala:118 src/Node.vala:57 src/Preferences.vala:450
 msgid "None"
 msgstr "Нет"
 
@@ -1194,32 +1194,32 @@ msgstr "Показывать нумерацию как в плане (напри
 msgid "Shows section enumeration (ex., 2., 2.1., 2.1.3.)"
 msgstr "Показывать нумерацию как в разделах (например, 2., 2.1., 2.1.3.)"
 
-#: src/OutlineTable.vala:945
+#: src/OutlineTable.vala:962
 msgid "Exit Focus Mode"
 msgstr "Выйти из режима фокусировки"
 
-#: src/OutlineTable.vala:1030
+#: src/OutlineTable.vala:1047
 msgid "Show note"
 msgstr "Показать примечание"
 
-#: src/OutlineTable.vala:1030
+#: src/OutlineTable.vala:1047
 msgid "Hide note"
 msgstr "Скрыть примечание"
 
-#: src/OutlineTable.vala:1034
+#: src/OutlineTable.vala:1051
 #, c-format
 msgid "%u subrows"
 msgstr "%u субрядов"
 
-#: src/OutlineTable.vala:2282
+#: src/OutlineTable.vala:2299
 msgid "Title"
 msgstr "Название"
 
-#: src/OutlineTable.vala:2719
+#: src/OutlineTable.vala:2736
 msgid "In Focus Mode.  Hit the Escape key to exit."
 msgstr "В режиме фокусировки. Нажмите Escape для выхода."
 
-#: src/OutlineTable.vala:2749
+#: src/OutlineTable.vala:2766
 msgid "Hit the Escape key to exit."
 msgstr "Нажмите Escape, чтобы выйти"
 
@@ -1264,113 +1264,117 @@ msgid "Enable Markdown syntax by default"
 msgstr "Включить синтаксис Markdown по умолчанию"
 
 #: src/Preferences.vala:124
+msgid "Hide Markdown syntax when row/note is not being edited"
+msgstr ""
+
+#: src/Preferences.vala:128
 msgid "Enable Unicode input"
 msgstr "Включить ввод Unicode"
 
-#: src/Preferences.vala:128
+#: src/Preferences.vala:132
 msgid "Enable tag auto-completion"
 msgstr "Включить автозаполнение меток"
 
-#: src/Preferences.vala:132
+#: src/Preferences.vala:136
 msgid "Maximum auto-completion items shown"
 msgstr "Как много вариантов автоподсказки показывать"
 
-#: src/Preferences.vala:136
+#: src/Preferences.vala:140
 msgid "Show release notes on startup after upgrade"
 msgstr ""
 
-#: src/Preferences.vala:151
+#: src/Preferences.vala:155
 msgid "Hide themes not matching visual style"
 msgstr "Скрывать темы, которые не соответствуют визуальному стилю"
 
-#: src/Preferences.vala:155
+#: src/Preferences.vala:159
 msgid "Default theme"
 msgstr "Тема по умолчанию"
 
-#: src/Preferences.vala:159
+#: src/Preferences.vala:163
 msgid "Title font"
 msgstr "Шрифт названия документа"
 
-#: src/Preferences.vala:163
+#: src/Preferences.vala:167
 msgid "Row font"
 msgstr "Шрифт ряда"
 
-#: src/Preferences.vala:167
+#: src/Preferences.vala:171
 msgid "Note font"
 msgstr "Шрифт заметки"
 
-#: src/Preferences.vala:171
+#: src/Preferences.vala:175
 msgid "Position checkboxes on right"
 msgstr "Показывать переключатели готовности справа"
 
-#: src/Preferences.vala:175
+#: src/Preferences.vala:179
 msgid "Enable blank rows by default"
 msgstr "Включить пустые ряды по умолчанию"
 
-#: src/Preferences.vala:179
+#: src/Preferences.vala:183
 msgid "Enable row auto-sizing by default"
 msgstr "Включить автоподбор размера рядов"
 
-#: src/Preferences.vala:181
+#: src/Preferences.vala:185
 msgid "Automatically size row fonts based on row depth."
 msgstr "Подбирать кегль шрифта для рядов по степени вложенности"
 
-#: src/Preferences.vala:184
+#: src/Preferences.vala:188
 msgid "Auto-size rows up to depth"
 msgstr "Автоматически подбирать размер рядов по степени вложенности"
 
-#: src/Preferences.vala:257
+#: src/Preferences.vala:261
 msgid "Double-click to edit shortcut.  Select + Delete to remove shortcut."
 msgstr ""
 
-#: src/Preferences.vala:258
+#: src/Preferences.vala:262
 msgid "Escape to cancel.  Press key combination to set."
 msgstr ""
 
-#: src/Preferences.vala:266
+#: src/Preferences.vala:270
 #, fuzzy
 msgid "Set Outliner Defaults"
 msgstr "Клавиатурные комбинации Outliner"
 
-#: src/Preferences.vala:269
+#: src/Preferences.vala:273
 #, fuzzy
 msgid "Clear All Shortcuts"
 msgstr "Клавиатурные комбинации Outliner"
 
-#: src/Preferences.vala:278
+#: src/Preferences.vala:282
 #, fuzzy
 msgid "Search commands"
 msgstr "Команды работы с метками"
 
-#: src/Preferences.vala:280
+#: src/Preferences.vala:284
 #, fuzzy
 msgid "Search shortcuts"
 msgstr "Показать клавиатурные комбинации"
 
-#: src/Preferences.vala:447
+#: src/Preferences.vala:451
 #, fuzzy
 msgid "Enter shortcut"
 msgstr "Клавиатурные комбинации Outliner"
 
-#: src/Preferences.vala:615
+#: src/Preferences.vala:619
 msgid "Unable to set new shortcut due to conflicts"
 msgstr ""
 
-#: src/Preferences.vala:616
+#: src/Preferences.vala:620
 #, c-format
 msgid "%s conflicts with '%s'"
 msgstr ""
 
-#: src/Preferences.vala:679
+#: src/Preferences.vala:683
 #, fuzzy
 msgid "Clear all shortcuts?"
 msgstr "Очистить форматирование"
 
-#: src/Preferences.vala:679 src/Preferences.vala:690
+#: src/Preferences.vala:683 src/Preferences.vala:694
 msgid "Current shortcut settings will be lost"
 msgstr ""
 
-#: src/Preferences.vala:690
+#: src/Preferences.vala:694
 #, fuzzy
 msgid "Use Outliner Default Shortcuts?"
 msgstr "Клавиатурные комбинации Outliner"
