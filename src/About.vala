@@ -39,8 +39,8 @@ public class About {
       copyright          = _( "Copyright © 2018-2026 Trevor Williams" ),
       version            = win.application.version,
       license_type       = License.GPL_3_0,
-      website            = "https://appcenter.elementary.io/io.github.phase1geo.outliner/",
-      website_label      = _( "Outliner in AppCenter" ),
+      website            = "https://github.com/phase1geo/Outliner",
+      website_label      = _( "Outliner in GitHub" ),
       system_information = get_system_info(),
       logo               = image.get_paintable()
     };
